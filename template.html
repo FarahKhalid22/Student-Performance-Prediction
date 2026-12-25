@@ -1,0 +1,12 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Exam score explorer</title>
+<style>body{font:16px Arial;background:#f0f5f6;color:#16344c;margin:3% auto;max-width:990px;padding:0 18px}header{background:#133550;color:white;padding:22px;border-radius:12px}strong{float:right;font-size:44px;color:#8de7d3}h1{margin:0 0 7px;font-size:26px}form{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:14px;margin:18px 0}label{font-size:14px}select,button{display:block;width:100%;padding:8px;background:white;color:inherit;border:1px solid #b2c6d1;border-radius:5px;margin-top:4px;font-size:16px}button{background:#076f70;color:white;cursor:pointer;align-self:end}table{width:100%;text-align:right;border-collapse:collapse}td,th{padding:5px;border-bottom:1px solid #ccd8dd}td:first-child,th:first-child{text-align:left}p{line-height:1.4}</style>
+<header><strong aria-live=polite id=out></strong><h1>Exam score explorer</h1>Ridge regression · Estimated exam points</header>
+<form id=f></form><p>Use fictional profiles only. The estimate updates automatically. For the 12 test scores above 75, mean absolute error reached 9.82 points. Avoid using this demonstration to grade or rank students.</p>
+<table id=t><tr><th>Test results</th><th>RMSE</th><th>MAE</th><th>R²</th></tr></table>
+<script>const d=DATASET, f=document.querySelector('form');
+for(let [k,v] of Object.entries(d.effects)){let l=document.createElement('label');l.textContent=k.replaceAll('_',' ');let s=document.createElement('select');s.name=k;for(let a in v)s.add(new Option(a,a,a==d.defaults[k],a==d.defaults[k]));l.append(s);f.append(l)}
+f.insertAdjacentHTML('beforeend','<button type=reset>Reset profile</button>');
+function update(){let n=d.center;for(let [k,v] of new FormData(f))n+=d.effects[k][v];document.querySelector('#out').textContent=n.toFixed(2)}
+f.onchange=update;f.onreset=()=>setTimeout(update,0);update();
+for(let [k,v] of Object.entries(d.results)){let tr=document.querySelector('table').insertRow();for(let x of [k,...Object.values(v)])tr.insertCell().textContent=x}
+</script></html>
